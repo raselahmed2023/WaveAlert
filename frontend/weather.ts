@@ -19,7 +19,8 @@ export function skyType(code:number):keyof typeof names {
 }
 let catalogue:Place[]|undefined;
 let dispose=()=>{};
-export function mountWeather(root:HTMLElement, locale:"en"|"bn"){
+export function unmountWeather() { dispose(); }
+export function mountWeather(root:HTMLElement, locale:"en"|"bn", showMap=false){
   dispose();
   const lifecycle=new AbortController();
   let request:AbortController|undefined;
@@ -29,7 +30,7 @@ export function mountWeather(root:HTMLElement, locale:"en"|"bn"){
   const label=(p:Place)=>p[locale];
   const digits=new Intl.NumberFormat(locale==="bn"?"bn-BD":"en-BD",{maximumFractionDigits:1});
   const clock=new Intl.DateTimeFormat(locale==="bn"?"bn-BD":"en-GB",{timeZone:"Asia/Dhaka",month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"});
-  root.innerHTML=`<section class="weather" data-sky="unknown"><div class="atmosphere" aria-hidden="true"><i class="orb"></i><i class="cloud c1"></i><i class="cloud c2"></i><i class="fall"></i></div><div class="forecast"><h1>${t("আপনার এলাকার আবহাওয়া","Weather in your area")}</h1><div class="pickers"></div><div class="reading" aria-live="polite"></div><button type="button" class="refresh">${t("হালনাগাদ করুন","Refresh weather")}</button><small><a href="https://open-meteo.com/">Open-Meteo</a> · ${t("মডেলভিত্তিক আবহাওয়া","Model-based weather")}</small></div></section>`;
+  root.innerHTML=`<section class="weather" data-sky="unknown"><div class="atmosphere" aria-hidden="true"><i class="orb"></i><i class="cloud c1"></i><i class="cloud c2"></i><i class="fall"></i></div><div class="forecast"><h1>${t("আপনার এলাকার আবহাওয়া","Weather in your area")}</h1><div class="pickers"></div><a class="area-map" hidden target="_blank" rel="noopener noreferrer"></a><div class="reading" aria-live="polite"></div><button type="button" class="refresh">${t("হালনাগাদ করুন","Refresh weather")}</button><small><a href="https://open-meteo.com/">Open-Meteo</a> · ${t("মডেলভিত্তিক আবহাওয়া","Model-based weather")}</small></div></section>`;
   const section=root.querySelector<HTMLElement>(".weather")!,pickers=root.querySelector<HTMLElement>(".pickers")!,reading=root.querySelector<HTMLElement>(".reading")!;
   const button=root.querySelector<HTMLButtonElement>(".refresh")!;
   let selected:Place|undefined;
@@ -80,7 +81,14 @@ export function mountWeather(root:HTMLElement, locale:"en"|"bn"){
       const list=catalogue;
       const find=(id:string|null)=>list.find(p=>p.id===id);
       function select(place:Place,focus?:number){
-        selected=place;localStorage.setItem("wave-weather-place",place.id);
+        selected=place;
+        if(showMap){
+          const link=root.querySelector<HTMLAnchorElement>(".area-map")!;
+          link.href=`https://www.openstreetmap.org/?mlat=${place.lat}&mlon=${place.lon}#map=10/${place.lat}/${place.lon}`;
+          link.textContent=t("মানচিত্রে দেখুন", "View on OpenStreetMap")+" · "+label(place);
+          link.hidden=false;
+        }
+        localStorage.setItem("wave-weather-place",place.id);
         const chain:Place[]=[place];let parent=find(place.parent);
         while(parent){chain.unshift(parent);parent=find(parent.parent);}
         pickers.replaceChildren();
