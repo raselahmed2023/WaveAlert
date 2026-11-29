@@ -17,9 +17,11 @@ Open http://localhost:8080/. The build uses Node's TypeScript stripping and bund
 
 Theme 02, Connect Communities. Categories, intended users and submission requirements are in [the project scope](docs/product-scope.md). OpenAI ChatGPT/Codex assisted planning, implementation and testing. WaveGuard informed the problem framing.
 
-Implemented: three simulated district bulletins, BN/EN switching, district filtering, public reports, a browser-local case queue, five practice roles, assignment and case progression. After the first successful online cache, the drill pages also open offline. State is specific to this browser and origin. Use fictional details. Practice roles are selectable without sign-in and have no authority outside this drill.
+The public frontend supports location-specific weather, active drill alerts with expiry and share text, a district map, shelter capacity, SOS and community reports, and case tracking by receipt. Public visitors can navigate without choosing a role. The workspace has five practice roles, case transitions, exact duplicate hints, volunteer records, relief stock, shelter updates, bulletins, team messages and case analytics. Drill data is stored on the device. Use fictional details.
 
-Pending: validated hazard feeds, official warnings and monitoring, verified shelter inventory, authenticated multi-user access, secure shared storage, notifications, relief inventory, offline installation, analytics and reviewed AI assistance. Live rescue dispatch requires authorized response partners.
+On the same browser, enter the government authority workspace, open Team operations, select Bulletin and publish one for a district. Open Alerts to find it and select the district in the weather hero to see it on Home. A coordinator or NGO can similarly register a practice shelter and change its capacity. Open Assistance to create a case and use its reference to follow the timeline.
+
+The offline shell, bilingual location directory and local drill records are available after the service worker completes its initial cache. Interactive map tiles and current weather require a connection. The practice role entry screen is session-scoped. Production identity enforcement, shared records and messaging, official warning ingestion, push delivery, AI inference, verified shelter data and actual dispatch require backend or partner integration.
 
 ## Weather and locations
 

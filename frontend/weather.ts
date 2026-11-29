@@ -88,7 +88,7 @@ export function mountWeather(root:HTMLElement, locale:"en"|"bn", showMap=false){
           link.textContent=t("মানচিত্রে দেখুন", "View on OpenStreetMap")+" · "+label(place);
           link.hidden=false;
         }
-        localStorage.setItem("wave-weather-place",place.id);
+        localStorage.setItem("wave-weather-place",place.id);window.dispatchEvent(new Event("wave:place"));
         const chain:Place[]=[place];let parent=find(place.parent);
         while(parent){chain.unshift(parent);parent=find(parent.parent);}
         pickers.replaceChildren();
